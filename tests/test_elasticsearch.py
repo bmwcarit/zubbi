@@ -98,8 +98,8 @@ def test_elasticsearch_init_ssl(dummy_es_con):
 @mock.patch("elasticsearch.Elasticsearch")
 def test_elasticsearch_init(elmock):
     existing_indices = {"zuul-jobs", "ansible-roles", "unknown-index"}
-    elmock.return_value.indices.exists.side_effect = (
-        lambda index: index in existing_indices
+    elmock.return_value.indices.exists.side_effect = lambda index: (
+        index in existing_indices
     )
 
     init_elasticsearch_documents(using=elmock())
@@ -131,8 +131,8 @@ def test_elasticsearch_init_with_prefix(elmock, mock_index_prefix):
             f"{index_prefix}-ansible-roles",
             "unknown-index",
         }
-        elmock.return_value.indices.exists.side_effect = (
-            lambda index: index in existing_indices
+        elmock.return_value.indices.exists.side_effect = lambda index: (
+            index in existing_indices
         )
 
         init_elasticsearch_documents(using=elmock())
@@ -165,8 +165,8 @@ def test_elasticsearch_init_with_empty_prefix(elmock, mock_index_prefix):
     with mock_index_prefix(""):
         # Define the existing indices for the mock
         existing_indices = {"zuul-jobs", "ansible-roles", "unknown-index"}
-        elmock.return_value.indices.exists.side_effect = (
-            lambda index: index in existing_indices
+        elmock.return_value.indices.exists.side_effect = lambda index: (
+            index in existing_indices
         )
 
         init_elasticsearch_documents(using=elmock())
@@ -196,8 +196,8 @@ def test_elasticsearch_init_with_prefix_multi(elmock, mock_index_prefix):
     with mock_index_prefix("zubbi"):
         # Define the existing indices for the mock
         existing_indices = {"zubbi-zuul-jobs", "zubbi-ansible-roles", "unknown-index"}
-        elmock.return_value.indices.exists.side_effect = (
-            lambda index: index in existing_indices
+        elmock.return_value.indices.exists.side_effect = lambda index: (
+            index in existing_indices
         )
 
         init_elasticsearch_documents(using=elmock())
