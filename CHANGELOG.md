@@ -1,5 +1,11 @@
 # Changelog
 
+# 3.3.0
+
+### Security
+- Disable `raw_enabled` and `file_insertion_enabled` in the underlying docutils
+  builder to prevent raw HTML and file injection in README files.
+
 # 3.2.0
 
 ### New Features
