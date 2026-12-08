@@ -22,7 +22,10 @@ from zubbi.doc import render_markdown, render_sphinx
     [
         ("Hello World!", "<p>Hello World!</p>\n"),
         ("**Hello World!**", "<p><strong>Hello World!</strong></p>\n"),
-        ("# Hello World!", "<h1>Hello World!</h1>\n"),
+        (
+            "# Hello World!",
+            '<h1 id="user-content-hello-world">Hello World!<a href="#user-content-hello-world" rel="nofollow"></a></h1>\n',
+        ),
     ],
 )
 def test_render_markdown_simple(readme, expected):

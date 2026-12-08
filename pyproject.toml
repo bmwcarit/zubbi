@@ -36,7 +36,7 @@ classifiers = [
   "Operating System :: POSIX",
   "Programming Language :: Python :: 3 :: Only",
 ]
-requires-python = ">= 3.10"
+requires-python = ">= 3.12"
 # Don't hardcode a version here, but use the one from git via hatchling
 dynamic = ["version"]
 
@@ -64,7 +64,11 @@ dev = [
   "requests-mock",
   "freezegun",
   "pre-commit",
-  "ruff",
+  # Ruff 0.16.0 enables a lot of optional rules, resulting in a lot of
+  # errors in the Zubbi source code. Pin the version for now, so we can
+  # fix those in a dedicated change.
+  # https://github.com/astral-sh/ruff/blob/c618e8b1382992a27dafe2fc288777792e36ecab/changelogs/0.16.x.md#breaking-changes
+  "ruff<0.16.0",
 ]
 
 [tool.hatch.version]
