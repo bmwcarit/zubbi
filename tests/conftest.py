@@ -257,6 +257,16 @@ def readme_reusable():
 
 
 @pytest.fixture(scope="function")
+def readme_html_raw():
+    return raw_file("readmes/html-raw.rst")
+
+
+@pytest.fixture(scope="function")
+def readme_html_file_include():
+    return raw_file("readmes/html-file-include.rst")
+
+
+@pytest.fixture(scope="function")
 def payload_webhook_installation_created():
     content = raw_file("payloads/github-webhook-installation-created.json")
     return json.loads(content)

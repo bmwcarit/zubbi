@@ -99,3 +99,21 @@ def test_render_sphinx_reusable(readme_reusable):
 
     assert expected_reusable == result["reusable"]
     assert expected_html == result["html"]
+
+
+def test_render_html_raw(readme_html_raw):
+    # We disabled raw html input in Sphinx/docutils, so this should
+    # only return an empty string.
+    expected_html = ""
+    result = render_sphinx(readme_html_raw)
+
+    assert expected_html == result["html"]
+
+
+def test_render_html_file_include(readme_html_file_include):
+    # We disabled file insertion in Sphinx/docutils, so this should
+    # only return an empty string.
+    expected_html = ""
+    result = render_sphinx(readme_html_file_include)
+
+    assert expected_html == result["html"]

@@ -107,6 +107,13 @@ def render_sphinx(content):
                 warning=sys.stderr,
             )
 
+            # Patch the settings via the environment to disable raw
+            # html and file injection. These settigs are passed to
+            # the underlying Docutils builder via
+            # https://github.com/sphinx-doc/sphinx/blob/456bf308c6fdf530a7f3e03098462470381bca93/sphinx/builders/__init__.py#L657
+            app.env.settings["raw_enabled"] = False
+            app.env.settings["file_insertion_enabled"] = False
+
             # Add the mocked SupportedOS directive to get the os information
             # without rendering it into the resulting HTML page
             app.add_directive(SupportedOS.directive_name, SupportedOS)
